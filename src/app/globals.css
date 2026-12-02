@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #0b192c;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Custom smooth scroll and scrollbar */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar for category strip */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Focus outline styling */
+:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
