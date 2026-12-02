@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { getEnvVar } from "@/lib/env";
 
 // Per-IP rate limiting map: ip -> array of timestamps
 const rateLimitMap = new Map<string, number[]>();
@@ -33,7 +34,7 @@ export function checkRateLimit(ip: string): { allowed: boolean; remaining: numbe
  * Cloudflare Turnstile token validation
  */
 export async function verifyTurnstileToken(token: string | undefined, ip?: string): Promise<boolean> {
-  const secretKey = process.env.TURNSTILE_SECRET_KEY;
+  const secretKey = getEnvVar("TURNSTILE_SECRET_KEY");
 
   // If running in development without a real secret, or using Cloudflare test secret
   if (!secretKey || secretKey.startsWith("1x00000000000000000000") || secretKey === "dummy") {

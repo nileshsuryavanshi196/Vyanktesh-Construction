@@ -144,7 +144,7 @@ export const BUSINESS: BusinessConfig = {
         "Trusted by Samarth Erector And Developer for civil, R.C.C. masonry, waterproofing, plastering, and interior finishing works awarded under formal builder work orders.",
     },
     {
-      name: "K. K. Krishana Builder",
+      name: "K. K. Krishanan Builder",
       engagementType: "Builder Work-Order Client",
       scope:
         "Executing residential and commercial building construction, structural works, tiling, plumbing, and finishing packages awarded on work orders by the builder.",
@@ -172,11 +172,11 @@ export const BUSINESS: BusinessConfig = {
         "Executed cooperative housing society structural repairs, crack grouting, exterior waterproofing, and weather-shield building painting.",
     },
     {
-      title: "Windflower & Twin Residential Tower (2 Buildings)",
+      title: "Windflower & Sunflower Twin Residential Towers (2 Buildings)",
       location: "Opposite IT Park, Goregaon East, Mumbai",
       category: "Multi-Building Rehabilitation & Painting",
       summary:
-        "Delivered exterior structural repair, terrace & facade waterproofing, and full building maintenance across two multi-storey towers.",
+        "Delivered exterior structural repair, terrace & facade waterproofing, and full building maintenance across the Windflower and Sunflower towers.",
     },
   ],
   socialLinks: {

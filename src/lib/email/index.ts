@@ -1,5 +1,6 @@
 import { BUSINESS } from "@/data/business";
 import { EnquiryItemRecord, EnquiryRecord } from "@/lib/db";
+import { getEnvVar } from "@/lib/env";
 
 export interface SendEmailPayload {
   to: string;
@@ -101,8 +102,8 @@ export class ConsoleEmailProvider implements EmailProvider {
  * Factory to retrieve the active email provider
  */
 export function getEmailProvider(): EmailProvider {
-  const apiKey = process.env.RESEND_API_KEY;
-  const fromEmail = process.env.RESEND_FROM_EMAIL;
+  const apiKey = getEnvVar("RESEND_API_KEY");
+  const fromEmail = getEnvVar("RESEND_FROM_EMAIL");
 
   if (apiKey && apiKey.trim().length > 0 && !apiKey.startsWith("re_123456789")) {
     return new ResendEmailProvider(apiKey, fromEmail);
@@ -405,7 +406,7 @@ export async function sendEnquiryNotifications(
   items: EnquiryItemRecord[]
 ): Promise<{ ownerSent: boolean; customerSent: boolean; error?: string }> {
   const provider = getEmailProvider();
-  const ownerEmail = process.env.OWNER_EMAIL || "info@vyankteshconstruction.in";
+  const ownerEmail = getEnvVar("OWNER_EMAIL") || "info@vyankteshconstruction.in";
 
   let ownerSent = false;
   let customerSent = false;

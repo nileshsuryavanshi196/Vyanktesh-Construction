@@ -10,11 +10,21 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "routes": [
+    {
+      "pattern": "vyankteshconstruction.in",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.vyankteshconstruction.in",
+      "custom_domain": true
+    }
+  ],
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "vyanktesh-db",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+      "database_id": "5ceafe77-25a1-4837-b4dd-97f9b143723c"
     }
   ],
   "vars": {

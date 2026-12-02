@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { getEnvVar } from "@/lib/env";
 
 const ADMIN_COOKIE_NAME = "vyanktesh_admin_token";
 const SESSION_MAX_AGE = 60 * 60 * 24 * 7; // 7 days
@@ -7,7 +8,7 @@ const SESSION_MAX_AGE = 60 * 60 * 24 * 7; // 7 days
  * Verify if input password matches the ADMIN_PASSWORD environment variable
  */
 export function verifyAdminPassword(password: string): boolean {
-  const adminPassword = process.env.ADMIN_PASSWORD || "VyankteshAdmin2026!";
+  const adminPassword = getEnvVar("ADMIN_PASSWORD") || "VyankteshAdmin2026!";
   return password === adminPassword;
 }
 
@@ -15,7 +16,7 @@ export function verifyAdminPassword(password: string): boolean {
  * Generate a deterministic signed session token
  */
 export async function createAdminSessionToken(): Promise<string> {
-  const secret = process.env.ADMIN_SESSION_SECRET || "local-development-session-secret-key-32chars";
+  const secret = getEnvVar("ADMIN_SESSION_SECRET") || "local-development-session-secret-key-32chars";
   const timestamp = Date.now().toString();
   const raw = `${secret}:${timestamp}:admin_verified`;
 
@@ -51,7 +52,7 @@ export async function verifyAdminSessionToken(token: string | undefined): Promis
     return false; // Expired or future token
   }
 
-  const secret = process.env.ADMIN_SESSION_SECRET || "local-development-session-secret-key-32chars";
+  const secret = getEnvVar("ADMIN_SESSION_SECRET") || "local-development-session-secret-key-32chars";
   const raw = `${secret}:${timestamp}:admin_verified`;
 
   const encoder = new TextEncoder();

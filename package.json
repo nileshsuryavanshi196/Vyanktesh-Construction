@@ -8,8 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "build:worker": "opennextjs-cloudflare build",
-    "preview": "opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare deploy",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "d1:migrate:local": "wrangler d1 execute vyanktesh-db --local --file=./migrations/0001_initial.sql",
     "d1:migrate:remote": "wrangler d1 execute vyanktesh-db --remote --file=./migrations/0001_initial.sql"
   },

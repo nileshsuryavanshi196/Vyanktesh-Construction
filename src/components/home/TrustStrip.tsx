@@ -42,7 +42,7 @@ export function TrustStrip() {
                 Trusted By Builders
               </div>
               <div className="text-xs font-black text-navy-950 leading-tight mt-0.5">
-                Samarth Erector, K.K. Krishana & Ashwini Infra
+                Samarth Erector, K.K. Krishanan & Ashwini Infra
               </div>
               <div className="text-[10px] text-slate-400">Work-Order Execution Contractor</div>
             </div>

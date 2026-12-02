@@ -18,7 +18,7 @@ import { ProjectsPortfolio } from "@/components/home/ProjectsPortfolio";
 export const metadata: Metadata = {
   title: "About Us | Vyanktesh Construction Kandivali East Mumbai",
   description:
-    "Learn about Vyanktesh Construction, trusted civil, interior & fabrication contractors in Mumbai with 15+ years of experience. Trusted by Samarth Erector And Developer & K. K. Krishana Builder.",
+    "Learn about Vyanktesh Construction, trusted civil, interior & fabrication contractors in Mumbai with 15+ years of experience. Trusted by Samarth Erector And Developer & K. K. Krishanan Builder.",
 };
 
 export default function AboutPage() {
@@ -64,7 +64,7 @@ export default function AboutPage() {
           <p className="text-sm text-slate-600 leading-relaxed">
             Vyanktesh Construction works directly on formal work orders awarded by reputed Mumbai
             builders and developers including <strong>Samarth Erector And Developer</strong>,{" "}
-            <strong>K. K. Krishana Builder</strong>, and{" "}
+            <strong>K. K. Krishanan Builder</strong>, and{" "}
             <strong>Ashwini Infrastructure Pvt. Ltd.</strong> — executing civil, structural,
             waterproofing, and finishing works strictly per their building plans and BOQ standards.
           </p>
@@ -72,14 +72,14 @@ export default function AboutPage() {
             Alongside builder contracts, our society rehabilitation team has successfully delivered
             building repair and restoration works at <strong>Gold Coin Society</strong> (Thakur
             Complex, Kandivali East), <strong>Adarsh Building</strong> (Vile Parle), and{" "}
-            <strong>Windflower &amp; twin residential towers</strong> (Opposite IT Park, Goregaon East).
+            <strong>Windflower &amp; Sunflower</strong> (Twin Residential Towers, Opposite IT Park, Goregaon East).
           </p>
 
           <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200/80 text-amber-900 text-xs flex items-start gap-3">
             <ShieldCheck className="w-5 h-5 text-brand-orange shrink-0 mt-0.5" />
             <div>
               <strong className="block font-bold">
-                Trusted by Leading Builders: Samarth Erector And Developer • K. K. Krishana Builder • Ashwini Infrastructure Pvt. Ltd.
+                Trusted by Leading Builders: Samarth Erector And Developer • K. K. Krishanan Builder • Ashwini Infrastructure Pvt. Ltd.
               </strong>
               <span>
                 Contracted by builders for on-site civil &amp; finishing execution across Kandivali East,

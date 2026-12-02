@@ -415,7 +415,7 @@ export default function CheckoutPage() {
               <ShieldCheck className="w-4 h-4 text-brand-orange shrink-0 mt-0.5" />
               <span>
                 <strong>Builder-Trusted Execution:</strong> Trusted by Samarth Erector And Developer
-                &amp; K. K. Krishana Builder for work-order civil quality.
+                &amp; K. K. Krishanan Builder for work-order civil quality.
               </span>
             </div>
 

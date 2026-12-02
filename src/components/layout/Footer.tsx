@@ -212,7 +212,7 @@ export function Footer() {
 
           <p className="flex items-center gap-1 text-slate-400">
             <span>
-              Trusted Contractor for Builders: Samarth Erector And Developer • K. K. Krishana Builder • Ashwini Infrastructure Pvt. Ltd.
+              Trusted Contractor for Builders: Samarth Erector And Developer • K. K. Krishanan Builder • Ashwini Infrastructure Pvt. Ltd.
             </span>
           </p>
         </div>

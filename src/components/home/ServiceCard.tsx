@@ -12,6 +12,7 @@ import {
   ShoppingBag,
   Check,
   MapPin,
+  ArrowRight,
 } from "lucide-react";
 import { ServiceItem } from "@/data/services";
 import { useCart } from "@/context/CartContext";
@@ -198,35 +199,39 @@ export function ServiceCard({ service }: ServiceCardProps) {
             )}
           </div>
 
-          {/* Quick Add to Cart Button */}
-          <button
-            type="button"
-            onClick={handleAddToCart}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
-              justAdded
-                ? "bg-emerald-600 text-white scale-95"
-                : inCart
-                ? "bg-navy-100 text-navy-900 hover:bg-navy-200"
-                : "bg-navy-900 hover:bg-brand-orange text-white shadow-sm"
-            }`}
-          >
-            {justAdded ? (
-              <>
-                <Check className="w-3.5 h-3.5" />
-                <span>Added!</span>
-              </>
-            ) : inCart ? (
-              <>
-                <Check className="w-3.5 h-3.5 text-navy-700" />
-                <span>In Cart</span>
-              </>
-            ) : (
-              <>
-                <ShoppingBag className="w-3.5 h-3.5" />
-                <span>Add to Cart</span>
-              </>
-            )}
-          </button>
+          {/* Quick Add to Cart / Request Quote Button */}
+          {inCart && !justAdded ? (
+            <Link
+              href="/cart"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-all"
+            >
+              <Check className="w-3.5 h-3.5" />
+              <span>Send Quote</span>
+              <ArrowRight className="w-3 h-3" />
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={handleAddToCart}
+              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+                justAdded
+                  ? "bg-emerald-600 text-white scale-95"
+                  : "bg-navy-900 hover:bg-brand-orange text-white shadow-sm"
+              }`}
+            >
+              {justAdded ? (
+                <>
+                  <Check className="w-3.5 h-3.5" />
+                  <span>Added!</span>
+                </>
+              ) : (
+                <>
+                  <ShoppingBag className="w-3.5 h-3.5" />
+                  <span>Add to Cart</span>
+                </>
+              )}
+            </button>
+          )}
         </div>
       </div>
     </div>

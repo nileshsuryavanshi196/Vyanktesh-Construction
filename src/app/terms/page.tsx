@@ -46,7 +46,7 @@ export default function TermsPage() {
           <p>
             Vyanktesh Construction executes civil and finishing contracts awarded via work orders by
             reputed builders including <strong>Samarth Erector And Developer</strong>,{" "}
-            <strong>K. K. Krishana Builder</strong>, and{" "}
+            <strong>K. K. Krishanan Builder</strong>, and{" "}
             <strong>Ashwini Infrastructure Pvt. Ltd.</strong>, adhering strictly to construction
             quality, worker safety, and structural integrity norms.
           </p>

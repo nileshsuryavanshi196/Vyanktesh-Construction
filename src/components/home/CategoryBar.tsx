@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState, useEffect, useCallback } from "react";
 import {
   LayoutGrid,
   Building2,
@@ -14,7 +14,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { SERVICE_CATEGORIES, ServiceCategory } from "@/data/services";
+import { SERVICE_CATEGORIES } from "@/data/services";
 
 interface CategoryBarProps {
   selectedCategory: string;
@@ -35,6 +35,21 @@ const CATEGORY_ICONS: Record<string, React.ReactNode> = {
 
 export function CategoryBar({ selectedCategory, onSelectCategory }: CategoryBarProps) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const updateScrollButtons = useCallback(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateScrollButtons();
+    window.addEventListener("resize", updateScrollButtons);
+    return () => window.removeEventListener("resize", updateScrollButtons);
+  }, [updateScrollButtons]);
 
   const scroll = (direction: "left" | "right") => {
     if (scrollContainerRef.current) {
@@ -49,22 +64,25 @@ export function CategoryBar({ selectedCategory, onSelectCategory }: CategoryBarP
   ];
 
   return (
-    <div className="sticky top-20 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 py-3 px-4 sm:px-6 lg:px-8 shadow-sm">
-      <div className="max-w-7xl mx-auto flex items-center relative group">
-        {/* Left Scroll Arrow */}
-        <button
-          type="button"
-          onClick={() => scroll("left")}
-          className="hidden md:flex absolute -left-3 z-10 w-8 h-8 rounded-full bg-white border border-slate-300 shadow-md items-center justify-center text-slate-700 hover:scale-105 transition-transform"
-          aria-label="Scroll Categories Left"
-        >
-          <ChevronLeft className="w-4 h-4" />
-        </button>
+    <div className="lg:sticky lg:top-20 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 py-3 px-4 sm:px-6 lg:px-8 shadow-sm">
+      <div className="max-w-7xl mx-auto flex items-center gap-3">
+        {/* Left Scroll Arrow (cleanly outside scroll track, never overlaps text) */}
+        {canScrollLeft && (
+          <button
+            type="button"
+            onClick={() => scroll("left")}
+            className="hidden md:flex shrink-0 w-8 h-8 rounded-full bg-white border border-slate-300 shadow-sm items-center justify-center text-slate-700 hover:bg-slate-50 hover:scale-105 transition-all"
+            aria-label="Scroll Categories Left"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+        )}
 
         {/* Scrollable Container */}
         <div
           ref={scrollContainerRef}
-          className="flex items-center gap-6 sm:gap-8 overflow-x-auto scrollbar-none py-1 px-1 scroll-smooth w-full"
+          onScroll={updateScrollButtons}
+          className="flex-1 flex items-center justify-between gap-5 sm:gap-6 overflow-x-auto scrollbar-none py-1 px-0 scroll-smooth"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
           {categories.map((cat) => {
@@ -74,37 +92,38 @@ export function CategoryBar({ selectedCategory, onSelectCategory }: CategoryBarP
                 key={cat.id}
                 type="button"
                 onClick={() => onSelectCategory(cat.id)}
-                className={`flex flex-col items-center gap-2 pb-2 shrink-0 border-b-2 transition-all relative ${
+                className={`group/cat flex flex-col items-center gap-1.5 pb-2 shrink-0 border-b-2 transition-all relative ${
                   isSelected
-                    ? "border-navy-950 text-navy-950 font-bold"
-                    : "border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 font-medium"
+                    ? "border-brand-orange text-navy-950 font-bold"
+                    : "border-transparent text-slate-500 hover:text-navy-900 hover:border-slate-300 font-medium"
                 }`}
               >
                 <div
                   className={`p-2 rounded-xl transition-colors ${
-                    isSelected ? "bg-navy-50 text-brand-orange" : "text-slate-500 group-hover:text-slate-800"
+                    isSelected
+                      ? "bg-orange-50 text-brand-orange"
+                      : "text-slate-500 group-hover/cat:text-navy-900 group-hover/cat:bg-slate-100"
                   }`}
                 >
                   {CATEGORY_ICONS[cat.id] || <LayoutGrid className="w-5 h-5" />}
                 </div>
                 <span className="text-xs whitespace-nowrap">{cat.name}</span>
-                {isSelected && (
-                  <span className="absolute -bottom-[2px] left-0 right-0 h-[2px] bg-brand-orange rounded-full" />
-                )}
               </button>
             );
           })}
         </div>
 
-        {/* Right Scroll Arrow */}
-        <button
-          type="button"
-          onClick={() => scroll("right")}
-          className="hidden md:flex absolute -right-3 z-10 w-8 h-8 rounded-full bg-white border border-slate-300 shadow-md items-center justify-center text-slate-700 hover:scale-105 transition-transform"
-          aria-label="Scroll Categories Right"
-        >
-          <ChevronRight className="w-4 h-4" />
-        </button>
+        {/* Right Scroll Arrow (only shown when overflow exists) */}
+        {canScrollRight && (
+          <button
+            type="button"
+            onClick={() => scroll("right")}
+            className="hidden md:flex shrink-0 w-8 h-8 rounded-full bg-white border border-slate-300 shadow-sm items-center justify-center text-slate-700 hover:bg-slate-50 hover:scale-105 transition-all"
+            aria-label="Scroll Categories Right"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        )}
       </div>
     </div>
   );
